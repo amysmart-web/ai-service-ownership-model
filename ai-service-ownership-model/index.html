@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Service Ownership Model: Delegate Recovery</title>
+<meta name="description" content="Delegate recovery in a fictional AI service ownership model by naming a deputy and testing their permissions, with an access grid and a drill script.">
+<link rel="canonical" href="https://ai-service-ownership-model.onrender.com/ai-service-ownership-model/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+</style>
+
+</head>
+<body>
+<main><article>
+<h1>AI Service Ownership Model: Delegate Recovery</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>An AI service ownership model usually names an owner and then forgets the day they are away. You will check a fictional ownership table, find where the deputy lacks permission, and run a short drill to prove recovery works without the owner.</p>
+<p>Paloren explains <a href="https://paloren.ai">how it puts AI systems in place</a> as background for delegating recovery to a named deputy and testing what they can actually do.</p>
+<h2>The table as it stands</h2>
+<p>This service is invented. An operations team runs an assistant that processes inbound document requests. Failed jobs land in a queue and someone must retry them.</p>
+<table>
+<thead>
+<tr><th>Capability</th><th>Primary owner</th><th>Named deputy</th></tr>
+</thead>
+<tbody>
+<tr><td>View failed jobs</td><td>yes</td><td>yes</td></tr>
+<tr><td>Read error detail</td><td>yes</td><td>yes</td></tr>
+<tr><td>Retry a failed job</td><td>yes</td><td>no</td></tr>
+<tr><td>Pause the whole queue</td><td>yes</td><td>no</td></tr>
+<tr><td>Approve a change to the retry rule</td><td>yes</td><td>no</td></tr>
+</tbody>
+</table>
+<p>The deputy is named, which looks like cover. In practice they can see a problem and do nothing about it. A deputy who can only observe is a witness, not a substitute.</p>
+<h2>Decide what delegation means</h2>
+<p>Not every capability should pass to the deputy. Use three questions for each row.</p>
+<ol>
+<li>Would a delay of a day cause real harm?</li>
+<li>Can the action be undone easily?</li>
+<li>Does it change the rules, or only operate within them?</li>
+</ol>
+<p>Retrying a job is urgent, reversible and within the rules, so it passes to the deputy. Pausing the queue is urgent and reversible, so it passes with a condition: the deputy tells the owner as soon as they can. Changing the retry rule alters the rules and is not urgent, so it stays with the owner.</p>
+<h2>The table after</h2>
+<table>
+<thead>
+<tr><th>Capability</th><th>Primary owner</th><th>Named deputy</th><th>Condition</th></tr>
+</thead>
+<tbody>
+<tr><td>View failed jobs</td><td>yes</td><td>yes</td><td>none</td></tr>
+<tr><td>Read error detail</td><td>yes</td><td>yes</td><td>none</td></tr>
+<tr><td>Retry a failed job</td><td>yes</td><td>yes</td><td>note the reason in the log</td></tr>
+<tr><td>Pause the whole queue</td><td>yes</td><td>yes</td><td>inform the owner within the hour</td></tr>
+<tr><td>Approve a change to the retry rule</td><td>yes</td><td>no</td><td>owner only, wait if absent</td></tr>
+</tbody>
+</table>
+<h2>The drill</h2>
+<p>Plant a failure while the owner is out of the room or marked away. The deputy works from the table and from nothing else.</p>
+<pre><code>Setup:    one failed job with a recoverable error
+Actor:    named deputy, normal account
+Steps:    1 find the job   2 read the error
+          3 retry          4 confirm it completed
+Observer: records each step, the time, and any request
+          for the owner's help</code></pre>
+<p>Whatever the deputy cannot do, the observer writes down exactly: "retry button disabled for this account" is useful, "it did not work" is not.</p>
+<h2>Pass conditions</h2>
+<ul>
+<li>The deputy completes find, read, retry and confirm within the time the team agreed, without contacting the owner.</li>
+<li>Every capability marked yes in the deputy column worked in the drill or in a recent live use.</li>
+<li>The log shows who acted and why, so the owner can pick up the thread on return.</li>
+<li>The rule-change row is still owner only after the drill.</li>
+</ul>
+<h2>A different failure for the second run</h2>
+<p>Plant a job that fails again after a retry. Does the deputy know when to stop retrying and escalate? The table should have an entry for that, such as "after two failed retries, pause that job type and tell the owner". If it does not, the drill has found the next row you need to write.</p>
+<h2>About Paloren</h2>
+<p>Paloren helps teams put AI systems into service. See the <a href="https://paloren.ai">publisher site</a>.</p>
+</article></main>
+</body>
+</html>

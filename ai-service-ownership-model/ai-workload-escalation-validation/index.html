@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Workload Escalation Validation: Trace Acceptance</title>
+<meta name="description" content="Use a fictional case and a workload escalation test to review workload escalation. Compare expected and observed evidence.">
+<link rel="canonical" href="https://ai-service-ownership-model.onrender.com/ai-workload-escalation-validation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Workload Escalation Validation: Trace Acceptance</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>Validate workload escalation by checking whether an AI queue asks for help before ageing requests outgrow available reviewers.</p>
+<p>For teams planning workload escalation, Paloren shares <a href="https://paloren.ai">its AI strategy work</a> online.</p>
+</header>
+<h2>Prepare the workload escalation test</h2>
+<p>Have the service load coordinator set a pass rule for a review queue with a staged peak. Enter a queue where normal reviewers can clear the waiting cases in the workload escalation test first. Add a burst that leaves older cases without viable review slots on replay. Keep the inputs for a review queue with a staged peak fixed. Have the service load coordinator record the changed condition.</p>
+<p>Pick a load case whose total is familiar while age distribution is unusual. Count-based alerts alone may miss slow moving older items.</p>
+<p>Put the oldest waiting case and estimated available review time on the same display. That lets the observer see why a familiar queue count might still require help. Capture who accepted the escalation, how quickly they did so and which cases stayed with the original team.</p>
+<h2>Compare the two cases</h2>
+<p>For a review queue with a staged peak, compare both fictional outcomes in the workload escalation test. Check what changed for a burst that leaves older cases without viable review slots.</p>
+<table>
+<thead>
+<tr><th>Fictional case</th><th>Expected evidence</th><th>Observed evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>A queue where normal reviewers can clear the waiting cases</td><td>The queue stays under the agreed threshold and each staged case has a next review time.</td><td>Six cases fit into the time available and all six receive reviewer assignments.</td></tr>
+<tr><td>A burst that leaves older cases without viable review slots</td><td>The queue triggers a named escalation without resetting case age or ownership.</td><td>The banner says load is high. No escalation is logged, and two older cases remain unassigned.</td></tr>
+</tbody>
+</table>
+<p>A general warning reaches the screen, but the service still needs a decision about who owns the oldest work.</p>
+<section class="panel takeaways">
+<h2>What the service load coordinator should check</h2>
+<ul>
+<li><strong>Confirm the input.</strong> Show how a queue where normal reviewers can clear the waiting cases reached the service load coordinator. In the workload escalation test, attach the initial record for a review queue with a staged peak.</li>
+<li><strong>Identify the trigger.</strong> For a burst that leaves older cases without viable review slots, mark what changed in the workload escalation test. Have the service load coordinator verify the trigger against a review queue with a staged peak.</li>
+<li><strong>Set the follow-up.</strong> Ask the service load coordinator who will supply a named escalation recipient and time for their acceptance. Set the next review in the workload escalation test and record the disposition of a burst that leaves older cases without viable review slots beside the evidence.</li>
+</ul>
+<p>Reopen a burst that leaves older cases without viable review slots from the workload escalation test. Before a review queue with a staged peak changes, have the service load coordinator retrieve the result for a queue where normal reviewers can clear the waiting cases. For the open case, use a named escalation recipient and time for their acceptance to decide whether a burst that leaves older cases without viable review slots needs another replay. Keep the earlier workload escalation test entry beside its replay. Give the service load coordinator both decisions for a review queue with a staged peak.</p>
+<p>The service load coordinator needs a named escalation recipient and time for their acceptance. Use both case age and available capacity in the check. Keep an unresolved request visible while extra cover is found.</p>
+</section>
+<section class="panel action">
+<h2>Try the next scenario</h2>
+<p>Run the next exercise with the usual escalation recipient absent. Ask the coordinator to identify fallback acceptance and show when the original queue still owns the cases.</p>
+</section>
+</article></main>
+</body>
+</html>

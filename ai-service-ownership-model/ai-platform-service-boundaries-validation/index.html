@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Platform Service Boundaries Validation: Check Acceptance</title>
+<meta name="description" content="Use a fictional case and a service boundary test card to review platform service boundaries. Compare expected and observed evidence.">
+<link rel="canonical" href="https://ai-service-ownership-model.onrender.com/ai-platform-service-boundaries-validation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Platform Service Boundaries Validation: Check Acceptance</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>Validate platform service boundaries by testing which team owns a request as it moves from routing to execution.</p>
+<p>For teams planning platform service boundaries, Paloren shares <a href="https://paloren.ai">AI implementation work</a> online.</p>
+</header>
+<h2>Compare the two cases</h2>
+<p>For a routing platform passing requests to fulfilment, compare both fictional outcomes in the service boundary test card. Check what changed for a correctly routed request rejected because the downstream operation is unavailable.</p>
+<table>
+<thead>
+<tr><th>Fictional case</th><th>Expected evidence</th><th>Observed evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>A request that is routed and accepted by downstream execution</td><td>The platform records successful transfer and execution records acceptance using the same request reference.</td><td>The routing trace shows the right destination and fulfilment acknowledges the staged request.</td></tr>
+<tr><td>A correctly routed request rejected because the downstream operation is unavailable</td><td>The routing service retains delivery evidence and records rejection, while the downstream service owns the availability decision.</td><td>The routing dashboard reports the request as complete. Fulfilment returned a rejection and no case owner is visible.</td></tr>
+</tbody>
+</table>
+<p>The routing service satisfied destination selection and failed end-to-end status reporting. Keep the two checks separate.</p>
+<h2>Prepare the service boundary test card</h2>
+<p>Have the platform service reviewer set a pass rule for a routing platform passing requests to fulfilment. Enter a request that is routed and accepted by downstream execution in the service boundary test card first. Add a correctly routed request rejected because the downstream operation is unavailable on replay. Keep the inputs for a routing platform passing requests to fulfilment fixed. Have the platform service reviewer record the changed condition.</p>
+<p>Draw the service boundary at the point where responsibility moves. Record what event proves the transfer and which party owns work if it is refused.</p>
+<p>Draw the handover boundary using acceptance and rejection events. Give the observer one place to see what happened to the requester after an unsuccessful transfer. Keep the distinction between routing, downstream ownership and fulfilment outcome visible in the service report the two teams review together.</p>
+<section class="panel takeaways">
+<h2>What the platform service reviewer should check</h2>
+<ul>
+<li><strong>Confirm the input.</strong> Show how a request that is routed and accepted by downstream execution reached the platform service reviewer. In the service boundary test card, attach the initial record for a routing platform passing requests to fulfilment.</li>
+<li><strong>Identify the trigger.</strong> For a correctly routed request rejected because the downstream operation is unavailable, mark what changed in the service boundary test card. Have the platform service reviewer verify the trigger against a routing platform passing requests to fulfilment.</li>
+<li><strong>Set the follow-up.</strong> Ask the platform service reviewer who will supply the downstream acceptance or rejection event linked to the request ID. Set the next review in the service boundary test card and record the disposition of a correctly routed request rejected because the downstream operation is unavailable beside the evidence.</li>
+</ul>
+<p>Reopen a correctly routed request rejected because the downstream operation is unavailable from the service boundary test card. Before a routing platform passing requests to fulfilment changes, have the platform service reviewer retrieve the result for a request that is routed and accepted by downstream execution. For the open case, use the downstream acceptance or rejection event linked to the request ID to decide whether a correctly routed request rejected because the downstream operation is unavailable needs another replay. Keep the earlier service boundary test card entry beside its replay. Give the platform service reviewer both decisions for a routing platform passing requests to fulfilment.</p>
+<p>The platform service reviewer needs the downstream acceptance or rejection event linked to the request ID. Define separate route and completion states in the test report, and assign a temporary case owner for rejected work.</p>
+</section>
+<section class="panel action">
+<h2>Try the next scenario</h2>
+<p>Replay a request accepted by fulfilment but later cancelled by its operator. Confirm that the platform status can distinguish initial acceptance from final disposition.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI implementation and integration</a>.</p>
+</article></main>
+</body>
+</html>
